@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   LEGAR — Design system
+   Téma: moderný kožený luxus. Teplá tmavá paleta,
+   koňak / karamel / mosadz, editoriálna typografia.
+   Prevoditeľné do Shopify .liquid (prevažne CSS, žiadne ťažké JS).
+   ============================================================ */
+
+@theme {
+  /* Farby – povrchy */
+  --color-ink: #16110d;          /* takmer čierna, teplý nádych */
+  --color-ink-soft: #1f1813;
+  --color-bark: #2a201a;         /* tmavé drevo */
+  --color-cream: #f3ece1;        /* krémová – svetlé sekcie */
+  --color-cream-soft: #e9dfd0;
+  --color-paper: #faf6ef;
+
+  /* Farby – koža / akcenty */
+  --color-cognac: #9a5b2e;       /* koňak */
+  --color-cognac-light: #c07a45;
+  --color-caramel: #c8975a;      /* karamel */
+  --color-brass: #c9a86a;        /* mosadz – jemný luxusný akcent */
+  --color-brass-light: #e3c98f;
+  --color-tan: #b08856;
+
+  /* Text */
+  --color-text-light: #f3ece1;
+  --color-text-muted: #b6a692;
+  --color-text-dark: #2a201a;
+  --color-text-dark-muted: #6b5d4f;
+
+  /* Fonty */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Outfit", "Helvetica Neue", system-ui, sans-serif;
+
+  /* Radiusy */
+  --radius-soft: 2px;
+
+  /* Tieň */
+  --shadow-lift: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---- Reset / základ ---- */
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Pomocné utility triedy ---- */
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+
+/* Sekciový "eyebrow" nadpis */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+/* Tenká mosadzná linka */
+.rule-brass {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-brass),
+    transparent
+  );
+}
+
+/* Tlačidlá */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  border-radius: var(--radius-soft);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--color-brass);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: var(--color-brass-light);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-light);
+  border-color: rgba(201, 168, 106, 0.4);
+}
+.btn-ghost:hover {
+  border-color: var(--color-brass);
+  background: rgba(201, 168, 106, 0.08);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+.btn-dark:hover {
+  background: var(--color-bark);
+}
+
+/* Jemná zrnitá textúra (grain) – atmosféra kože */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reveal animácie pri načítaní – CSS only, jednoduché pre Shopify */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kenburns {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.16); }
+}
+
+.animate-fade-up { animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fadeIn 1.2s ease both; }
+.kenburns { animation: kenburns 14s ease-out both; }
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+.delay-5 { animation-delay: 0.75s; }
+
+/* Plynulé podčiarknutie odkazu v navbare */
+.nav-link {
+  position: relative;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 0.25rem 0;
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0;
+  background: var(--color-brass);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover { color: var(--color-brass-light); }
+.nav-link:hover::after { width: 100%; }
+
+/* Karta produktu – jemný hover zoom obrázka */
+.product-card img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Skryť scrollbar pre horizontálne lišty */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
